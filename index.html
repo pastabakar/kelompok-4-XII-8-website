@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TobeloTrip</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="mobile-container shadow-2xl overflow-hidden">
+        <header class="bg-[#b34b32] text-white p-5 rounded-b-3xl shadow-md">
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">TobeloTrip</h1>
+                    <p class="text-xs text-orange-200">Tobelo, Halmahera Utara</p>
+                </div>
+                <button class="relative p-2.5 bg-white/10 hover:bg-white/20 rounded-full transition">
+                    <i class="fa-regular fa-bell text-base"></i>
+                    <span class="absolute top-0 right-0 bg-yellow-400 text-xs font-bold text-gray-900 rounded-full h-4 w-4 flex items-center justify-center text-[10px]">2</span>
+                </button>
+            </div>
+
+            <h2 class="text-2xl font-serif font-semibold mb-1">Mau ke mana hari ini?🧐</h2>
+            <p class="text-xs text-orange-100 opacity-90 leading-relaxed">
+                Jadwal kapal & speedboat hari ini, terhubung langsung dengan data cuaca BMKG.
+                Temukan destinasi favorit Anda dan amankan tiketnya sekarang juga!
+            </p>  
+        </header>
+
+        <main class="p-4 space-y-4">
+            <div class="bg-red-50 border border-red-200 rounded-2xl p-3 flex items-start space-x-3 text-xs text-red-800">
+                <i class="fa-solid fa-triangle-exclamation text-red-500 text-base mt-0.5 shrink-0"></i>
+                <div>
+                    <span class="font-bold">1 rute berstatus BAHAYA!</span> Jadwal berpotensi ditunda - cek cuaca sebelum berangkat.
+                </div>
+            </div>
+
+            <div id="tab-beranda" class="tab-content space-y-4">
+                <div class="flex justify-between items-center pt-2">
+                    <h3 class="text-xs font-bold tracking-wider text-gray-500 uppercase">JADWAL HARI INI</h3>
+                    <span id="total-jadwal" class="text-xs text-gray-400">0 Keberangkatan</span>
+                </div>
+                <div id="jadwal-container" class="space-y-4"></div>
+            </div>
+
+            <div id="tab-tiket" class="tab-content hidden space-y-4">
+                <h2 class="text-base font-bold text-gray-800 mb-2">Tiket Saya</h2>
+                <div id="konten-tiket-saya"></div>
+            </div>
+
+            <div id="tab-cuaca" class="tab-content hidden space-y-4">
+                <h2 class="text-base font-bold text-gray-800 mb-2">Prakiraan Cuaca BMKG</h2>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-gray-400">Wilayah Perairan</p>
+                            <p class="text-sm font-bold text-gray-800">Halmahera Utara</p>
+                        </div>
+                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">KONDISI BAIK</span>
+                    </div>
+                    <hr class="border-gray-100">
+                    <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                        <div class="bg-gray-50 p-2.5 rounded-xl">
+                            <p class="text-gray-400 text-[10px] mb-1">Gelombang</p>
+                            <p class="font-bold text-gray-700">0.5 - 1.25 m</p>
+                            <span class="text-[9px] text-emerald-600 font-medium">Tenang</span>
+                        </div>
+                        <div class="bg-gray-50 p-2.5 rounded-xl">
+                            <p class="text-gray-400 text-[10px] mb-1">Angin</p>
+                            <p class="font-bold text-gray-700">10-15 knot</p>
+                            <span class="text-[9px] text-emerald-600 font-medium">Tenggara</span>
+                        </div>
+                        <div class="bg-gray-50 p-2.5 rounded-xl">
+                            <p class="text-gray-400 text-[10px] mb-1">Suhu Laut</p>
+                            <p class="font-bold text-gray-700">28°C</p>
+                            <span class="text-[9px] text-gray-500 font-medium">Cerah Berawan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-start space-x-3">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-600 text-base mt-0.5"></i>
+                    <div class="text-xs text-amber-800 space-y-0.5">
+                        <p class="font-bold">Himbauan Pelayaran</p>
+                        <p class="text-[11px] leading-relaxed">Waspadai potensi perubahan kecepatan angin mendadak di sekitar Perairan Pulau Morotai pada sore hari.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-darurat" class="tab-content hidden space-y-4">
+                <h2 class="text-base font-bold text-gray-800 mb-2">Kontak Darurat Pelabuhan</h2>
+
+                <div class="space-y-2.5">
+                    <div class="bg-white border border-red-100 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-red-100 text-red-600 rounded-xl flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-800">Basarnas / Tim SAR Tobelo</p>
+                                <p class="text-xs text-gray-500">Pertolongan Darurat Laut</p>
+                            </div>
+                        </div>
+                        <a href="tel:08123456789" class="bg-red-600 hover:bg-red-700 text-white text-xs px-3 py-1.5 rounded-full font-medium transition">Hubungi</a>
+                    </div>
+
+                    <div class="bg-white border border-gray-100 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-life-ring"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-800">Kantor Syahbandar</p>
+                                <p class="text-xs text-gray-500">Informasi Keselamatan</p>
+                            </div>
+                        </div>
+                        <a href="tel:092412345" class="bg-gray-800 hover:bg-gray-900 text-white text-xs px-3 py-1.5 rounded-full font-medium transition">Hubungi</a>
+                    </div>
+
+                    <div class="bg-white border border-gray-100 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-gray-800">Posko Polairud Tobelo</p>
+                                <p class="text-xs text-gray-500">Keamanan Perairan</p>
+                            </div>
+                        </div>
+                        <a href="tel:08987654321" class="bg-gray-800 hover:bg-gray-900 text-white text-xs px-3 py-1.5 rounded-full font-medium transition">Hubungi</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 py-2 px-6 flex justify-around text-center max-w-md mx-auto z-10">
+            <button onclick="pindahTab('beranda')" id="nav-beranda" class="nav-btn text-[#b34b32] flex flex-col items-center">
+                <i class="fa-solid fa-house text-base"></i>
+                <span class="text-[10px] font-medium mt-1">Beranda</span>
+            </button>
+            <button onclick="pindahTab('tiket')" id="nav-tiket" class="nav-btn text-gray-400 flex flex-col items-center">
+                <i class="fa-solid fa-ticket text-base"></i>
+                <span class="text-[10px] font-medium mt-1">Tiket</span>
+            </button>
+            <button onclick="pindahTab('cuaca')" id="nav-cuaca" class="nav-btn text-gray-400 flex flex-col items-center">
+                <i class="fa-solid fa-water text-base"></i>
+                <span class="text-[10px] font-medium mt-1">Cuaca</span>
+            </button>
+            <button onclick="pindahTab('darurat')" id="nav-darurat" class="nav-btn text-gray-400 flex flex-col items-center">
+                <i class="fa-solid fa-shield-halved text-base"></i>
+                <span class="text-[10px] font-medium mt-1">Darurat</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="modal-bayar" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-end sm:items-center justify-center z-50">
+        <div class="bg-white w-full max-w-[430px] rounded-t-3xl sm:rounded-3xl p-6 space-y-4 shadow-2xl animate-fade-in">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="font-bold text-gray-800">Konfirmasi & Pembayaran</h3>
+                <button onclick="tutupModalBayar()" class="text-gray-400 hover:text-gray-600 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="detail-pesanan" class="bg-amber-50/60 border border-amber-200/60 p-3.5 rounded-2xl space-y-2 text-xs">
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Metode Pembayaran</label>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <button type="button" class="border-2 border-[#b34b32] bg-orange-50/50 p-3 rounded-xl font-medium text-gray-800 text-left flex items-center justify-between">
+                        <span>QRIS & E-Wallet</span>
+                        <i class="fa-solid fa-circle-check text-[#b34b32]"></i>
+                    </button>
+                    <button type="button" class="border border-gray-200 p-3 rounded-xl font-medium text-gray-400 text-left  cursor-not-allowed">
+                        <span>Transfer Bank</span>
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="prosesPembayaran()" class="w-full bg-[#b34b32] hover:bg-[#963c26] text-white py-3 rounded-xl font-bold text-sm shadow-lg shadow-orange-900/20 transition">
+                Bayar Sekarang
+            </button>
+        </div>
+    </div>
+    
+    <div id="modal-sukses" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50">
+        <div class="bg-white w-11/12 max-w-[350px] rounded-3xl p-6 text-center space-y-4 shadow-2xl animate-scale-up">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <h3 class="font-bold text-gray-800 text-lg">Pembayaran Berhasil!</h3>
+                <p class="text-xs text-gray-500 mt-1 leading-relaxed">Tiket digital Anda telah terkonfirmasi dan kuota Keberangkatan telah diperbarui.</p>
+            </div>
+            <button onclick="tutupModalSukses()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-bold text-sm shadow-md transition">
+                Selesai
+            </button>
+        </div>
+    </div>
+
+    <script src="logika.js"></script>
+</body>
+</html>
